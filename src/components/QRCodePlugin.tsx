@@ -36,7 +36,12 @@ const Html5QrcodePlugin = (props: any) => {
     useEffect(() => {
         if (enableCamera) {
             scanner.scanner = new Html5Qrcode(scanner.id)
-            scanner.scanner?.start({ facingMode: "environment" }, config, onNewScanResult, undefined).catch(console.error);
+            scanner.scanner?.start(
+                { facingMode: "environment" },
+                config, 
+                onNewScanResult, 
+                undefined
+            ).catch(console.error);
         }
 
         return () => {
